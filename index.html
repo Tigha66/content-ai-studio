@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContentAI Studio - 10x Your Content Output with AI</title>
+    <meta name="description" content="AI that writes blog posts, social media, emails, and more. 10x your content output in half the time.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#fef2f2', 100: '#fee2e2', 200: '#fecaca', 300: '#fca5a5', 400: '#f87171', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d' },
+                        accent: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 800: '#9a3412', 900: '#7c2d12' }
+                    },
+                    animation: { 'float': 'float 6s ease-in-out infinite', 'gradient': 'gradient 8s linear infinite' },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+                        gradient: { '0%, 100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } }
+                    },
+                    backgroundSize: { '300%': '300%' }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1); }
+        .gradient-bg { background: linear-gradient(-45deg, #ef4444, #f97316, #eab308, #ef4444); background-size: 300% 300%; animation: gradient 8s ease infinite; }
+        .gradient-text { background: linear-gradient(135deg, #ef4444 0%, #f97316 50%, #eab308 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .blob { border-radius: 9999px; filter: blur(80px); opacity: 0.6; animation: float 10s ease-in-out infinite; }
+        .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 50px rgba(239, 68, 68, 0.25); }
+        .btn-primary { background: linear-gradient(135deg, #ef4444 0%, #f97316 100%); transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(239, 68, 68, 0.4); }
+        .modal-backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <nav class="fixed w-full glass z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white text-xl font-bold">C</div>
+                <span class="text-xl font-bold gradient-text">ContentAI Studio</span>
+            </div>
+            <button onclick="openModal()" class="btn-primary text-white px-6 py-2.5 rounded-xl font-semibold">Start Free Trial</button>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0"><div class="blob w-96 h-96 bg-red-400/30 top-20 left-20"></div><div class="blob w-80 h-80 bg-orange-400/30 bottom-20 right-20" style="animation-delay: -3s;"></div></div>
+        
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center max-w-5xl mx-auto">
+                <div class="inline-flex items-center space-x-2 glass px-4 py-2 rounded-full mb-8">
+                    <span class="text-sm font-medium">✨ AI-Powered Content Creation</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-black mb-8 leading-[1.1]">
+                    10x Your<br />
+                    <span class="gradient-text">Content Output</span>
+                </h1>
+                
+                <p class="text-xl text-slate-600 mb-10 max-w-3xl mx-auto">AI that writes blog posts, social media, emails, and more. Create 10x more content in half the time.</p>
+                
+                <div class="flex gap-4 justify-center mb-12">
+                    <button onclick="openModal()" class="btn-primary text-white px-8 py-4 rounded-2xl font-bold text-lg">Start Free Trial</button>
+                    <button class="glass px-8 py-4 rounded-2xl font-bold text-lg">Watch Demo</button>
+                </div>
+                
+                <div class="glass rounded-3xl p-8 max-w-2xl mx-auto">
+                    <div class="flex text-yellow-400 justify-center mb-4"><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i></div>
+                    <p class="text-slate-600 mb-4">"ContentAI transformed our marketing. We went from 2 blog posts/month to 20. Quality is amazing!"</p>
+                    <div class="flex items-center justify-center space-x-3"><div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center text-white font-bold">SL</div><div class="text-left"><p class="font-semibold">Sarah Lopez</p><p class="text-sm text-slate-500">CMO, GrowthCo</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16"><h2 class="text-5xl font-black mb-4 gradient-text">Create Any Content</h2></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl card-hover"><div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl mb-6">📝</div><h3 class="text-2xl font-bold mb-3">Blog Posts</h3><p class="text-slate-600">SEO-optimized long-form content. 2000+ words in minutes.</p></div>
+                <div class="glass p-8 rounded-3xl card-hover"><div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl mb-6">📱</div><h3 class="text-2xl font-bold mb-3">Social Media</h3><p class="text-slate-600">Posts for Twitter, LinkedIn, Instagram, Facebook. Platform-optimized.</p></div>
+                <div class="glass p-8 rounded-3xl card-hover"><div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl mb-6">📧</div><h3 class="text-2xl font-bold mb-3">Email Newsletters</h3><p class="text-slate-600">Engaging newsletters that get opens and clicks.</p></div>
+                <div class="glass p-8 rounded-3xl card-hover"><div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl mb-6">🎬</div><h3 class="text-2xl font-bold mb-3">Video Scripts</h3><p class="text-slate-600">YouTube, TikTok, Reels scripts. Hook viewers instantly.</p></div>
+                <div class="glass p-8 rounded-3xl card-hover"><div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl mb-6">📢</div><h3 class="text-2xl font-bold mb-3">Ad Copy</h3><p class="text-slate-600">High-converting ads for Google, Facebook, LinkedIn.</p></div>
+                <div class="glass p-8 rounded-3xl card-hover"><div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center text-white text-2xl mb-6">🎨</div><h3 class="text-2xl font-bold mb-3">Brand Voice</h3><p class="text-slate-600">AI learns your brand voice. Consistent across all content.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-br from-red-50 via-white to-orange-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16"><h2 class="text-5xl font-black mb-4 gradient-text">Simple Pricing</h2></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="glass p-8 rounded-3xl"><h3 class="text-2xl font-bold mb-2">Free</h3><p class="text-slate-600 mb-6">For individuals</p><div class="mb-6"><span class="text-5xl font-black">$0</span><span class="text-slate-600">/month</span></div><ul class="space-y-3 mb-8"><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5 text-green-500"></i><span>5 articles/month</span></li><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5 text-green-500"></i><span>Basic templates</span></li></ul><button onclick="openModal()" class="w-full border-2 border-slate-300 py-3 rounded-xl font-semibold">Get Started</button></div>
+                <div class="gradient-bg p-8 rounded-3xl transform scale-105"><div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-900 px-4 py-1 rounded-full text-sm font-bold">⭐ MOST POPULAR</div><h3 class="text-2xl font-bold mb-2 text-white">Pro</h3><p class="text-red-100 mb-6">For creators</p><div class="mb-6"><span class="text-5xl font-black text-white">$49</span><span class="text-red-100">/month</span></div><ul class="space-y-3 mb-8 text-white"><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5"></i><span>Unlimited articles</span></li><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5"></i><span>Brand voice training</span></li><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5"></i><span>SEO optimization</span></li><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5"></i><span>All templates</span></li></ul><button onclick="openModal()" class="w-full bg-white text-red-600 py-3 rounded-xl font-semibold">Start 14-Day Free Trial</button></div>
+                <div class="glass p-8 rounded-3xl"><h3 class="text-2xl font-bold mb-2">Team</h3><p class="text-slate-600 mb-6">For teams</p><div class="mb-6"><span class="text-5xl font-black">$99</span><span class="text-slate-600">/month</span></div><ul class="space-y-3 mb-8"><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5 text-green-500"></i><span>Everything in Pro</span></li><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5 text-green-500"></i><span>Team collaboration</span></li><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5 text-green-500"></i><span>Workflows & approvals</span></li><li class="flex items-start space-x-2"><i data-lucide="check" class="w-5 h-5 text-green-500"></i><span>Analytics dashboard</span></li></ul><button onclick="openModal()" class="w-full btn-primary text-white py-3 rounded-xl font-semibold">Start Free Trial</button></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal" class="fixed inset-0 modal-backdrop hidden items-center justify-center z-50">
+        <div class="glass bg-white rounded-3xl p-8 max-w-lg w-full" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6"><div><h3 class="text-3xl font-bold gradient-text">Start Free Trial</h3><p class="text-slate-600 mt-1">14 days free, no credit card required</p></div><button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-6 h-6"></i></button></div>
+            <form onsubmit="handleSubmit(event)" class="space-y-5">
+                <input type="text" placeholder="Full Name" required class="w-full px-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-red-500 focus:outline-none bg-slate-50">
+                <input type="email" placeholder="Work Email" required class="w-full px-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-red-500 focus:outline-none bg-slate-50">
+                <input type="text" placeholder="Company" required class="w-full px-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-red-500 focus:outline-none bg-slate-50">
+                <button type="submit" class="w-full btn-primary text-white py-4 rounded-xl font-bold text-lg">Start 14-Day Free Trial</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="glass-dark text-white py-12"><div class="max-w-7xl mx-auto px-4 text-center"><p class="text-slate-400">&copy; 2026 ContentAI Studio. All rights reserved.</p></div></footer>
+
+    <script>
+        lucide.createIcons();
+        function openModal() { document.getElementById('modal').classList.remove('hidden'); document.getElementById('modal').classList.add('flex'); }
+        function closeModal() { document.getElementById('modal').classList.add('hidden'); document.getElementById('modal').classList.remove('flex'); }
+        function handleSubmit(e) { e.preventDefault(); alert('Thanks for signing up! We\'ll be in touch.'); closeModal(); }
+        document.getElementById('modal').addEventListener('click', e => { if(e.target === e.target) closeModal(); });
+    </script>
+</body>
+</html>
